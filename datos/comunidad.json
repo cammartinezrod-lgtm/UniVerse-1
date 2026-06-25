@@ -1,0 +1,46 @@
+[
+    {
+        "iniciales": "MT",
+        "autor": "María Torres",
+        "tiempo": "Hace 15 min",
+        "categoria": "Ingeniería",
+        "colorTagBg": "#dbeafe",
+        "colorTagText": "#1e40af",
+        "contenido": "¿Alguien tiene apuntes de Estática? Voy a presentar el examen la próxima semana y me vendrían genial unos ejemplos resueltos. ¡Gracias de antemano! 📚",
+        "meGusta": 12,
+        "comentarios": 5
+    },
+    {
+        "iniciales": "CL",
+        "autor": "Carlos López",
+        "tiempo": "Hace 1 hora",
+        "categoria": "Prácticas",
+        "colorTagBg": "#d1fae5",
+        "colorTagText": "#065f46",
+        "contenido": "¡Oportunidad! Vi que están buscando practicantes de sistemas en una empresa de tecnología. Si alguno quiere el enlace, avíseme por aquí. Suelen contratar a bastantes estudiantes de la universidad. 💼",
+        "meGusta": 28,
+        "comentarios": 9
+    },
+    {
+        "iniciales": "AG",
+        "autor": "Ana García",
+        "tiempo": "Hace 3 horas",
+        "categoria": "Becas",
+        "colorTagBg": "#fef3c7",
+        "colorTagText": "#92400e",
+        "contenido": "¿Alguien ha aplicado a la beca de intercambio? Tengo dudas sobre qué documentos piden exactamente y si el promedio es lo único que evalúan. Me gustaría saber sus experiencias ✈️🌍",
+        "meGusta": 18,
+        "comentarios": 14
+    },
+    {
+        "iniciales": "RS",
+        "autor": "Roberto Sánchez",
+        "tiempo": "Ayer",
+        "categoria": "Eventos",
+        "colorTagBg": "#f3e8ff",
+        "colorTagText": "#7c3aed",
+        "contenido": "Mañana es la charla de innovación en el auditorio principal. ¡No se la pierdan! Van a hablar de proyectos muy interesantes y hay certificado de asistencia. 🎓",
+        "meGusta": 35,
+        "comentarios": 3
+    }
+]

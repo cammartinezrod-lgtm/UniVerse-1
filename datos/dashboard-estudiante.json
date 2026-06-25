@@ -1,0 +1,46 @@
+{
+  "contadores": [
+    { "titulo": "Becas Activas", "valor": "12" },
+    { "titulo": "Postulaciones", "valor": "3" },
+    { "titulo": "Horas Mentoría", "valor": "8" },
+    { "titulo": "Mensajes", "valor": "5" }
+  ],
+  "becas": [
+    {
+      "titulo": "Beca de Excelencia Académica Santander",
+      "descripcion": "Dirigida a estudiantes de últimos ciclos con promedio destacado. Cubre el 80% de la mensualidad.",
+      "boton": "Ver Convocatoria"
+    },
+    {
+      "titulo": "Beca Tech Innovators 2026",
+      "descripcion": "Financiamiento para proyectos de desarrollo de software e Inteligencia Artificial aplicada.",
+      "boton": "Postular ahora"
+    }
+  ],
+  "empleos": [
+    {
+      "titulo": "Desarrollador Frontend Junior (React)",
+      "empresa": "PixelPerfect Studios",
+      "descripcion": "Modalidad 100% remota. Apoyo en la maquetación de páneles administrativos y optimización web.",
+      "boton": "Aplicar"
+    },
+    {
+      "titulo": "Practicante de Analista de Datos",
+      "empresa": "Global Logistics",
+      "descripcion": "Soporte en la creación de dashboards en PowerBI y limpieza de bases de datos con SQL.",
+      "boton": "Aplicar"
+    }
+  ],
+  "mentores": [
+    {
+      "nombre": "Ing. Carlos Mendoza",
+      "especialidad": "Especialista en Arquitectura de Software y Cloud (AWS/Azure)",
+      "boton": "Agendar Cita"
+    },
+    {
+      "nombre": "Dra. Elena Rostova",
+      "especialidad": "Investigadora en Ciencia de Datos y Machine Learning",
+      "boton": "Agendar Cita"
+    }
+  ]
+}

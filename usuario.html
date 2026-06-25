@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<!-- ✅ CLAVE PARA CELULARES: Configuración perfecta -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<!-- ✅ 10. SEO BÁSICO: Etiquetas meta completas -->
+<title>UniVerse | Tipo de Usuario</title>
+<meta name="description" content="Elige tu perfil en UniVerse: Estudiante o Profesor/Mentor. Accede a herramientas, recursos y oportunidades diseñadas para ti.">
+<meta name="keywords" content="tipo de usuario, perfil, estudiante, profesor, mentor, universidad, UniVerse, registro">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- ✅ 6. INCLUIMOS JQUERY (Requisito obligatorio) -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#2563EB,#7C3AED);
+padding:20px;
+overflow-x: hidden; /* Evita desbordamiento horizontal */
+}
+
+/* ✅ 5. ANIMACIÓN CON @KEYFRAMES (Cumpliendo requisito) */
+@keyframes entradaSuave {
+0% { opacity: 0; transform: scale(0.95) translateY(15px); }
+100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes flotar {
+0% { transform: translateY(0px); }
+50% { transform: translateY(-8px); }
+100% { transform: translateY(0px); }
+}
+
+@keyframes brillar {
+0% { box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+50% { box-shadow: 0 15px 40px rgba(255, 255, 255, 0.15); }
+100% { box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+}
+
+@keyframes latido {
+0% { transform: scale(1); }
+50% { transform: scale(1.01); }
+100% { transform: scale(1); }
+}
+
+@keyframes rotarSuave {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+
+.container{
+max-width:900px;
+width:100%;
+background:white;
+padding:50px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+text-align:center;
+animation: entradaSuave 1s ease, brillar 4s infinite; /* ✅ Animación aplicada */
+transition: all 0.3s ease;
+}
+
+.logo{
+font-size:60px;
+margin-bottom:15px;
+animation: flotar 3s ease-in-out infinite; /* ✅ Animación aplicada */
+display: inline-block;
+cursor: pointer;
+transition: transform 0.5s ease;
+}
+
+.logo:hover {
+transform: rotate(15deg) scale(1.1);
+}
+
+h1{
+color:#2563EB;
+margin-bottom:10px;
+font-weight: 700;
+font-size: clamp(24px, 5vw, 28px); /* ✅ Fuente adaptable */
+letter-spacing: -0.5px;
+}
+
+.subtitulo{
+color:#666;
+margin-bottom:40px;
+font-size: 16px;
+max-width: 600px;
+margin-left: auto;
+margin-right: auto;
+line-height: 1.6;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.card{
+border:2px solid #E5E7EB;
+border-radius:20px;
+padding:30px;
+transition:.3s;
+cursor:pointer;
+background: #fafafa;
+position: relative;
+overflow: hidden;
+}
+
+.card::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.08), transparent);
+transition: left 0.6s ease;
+}
+
+.card:hover::before {
+left: 100%;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:#2563EB;
+background: white;
+box-shadow: 0 12px 25px rgba(37, 99, 235, 0.12);
+animation: latido 1s infinite;
+}
+
+.icon{
+font-size:70px;
+margin-bottom:20px;
+transition: transform 0.3s ease;
+display: inline-block;
+}
+
+.card:hover .icon {
+transform: scale(1.1) rotate(5deg);
+}
+
+.card h2{
+color:#2563EB;
+margin-bottom:15px;
+font-weight: 600;
+font-size: 20px;
+}
+
+.card p{
+color:#555;
+line-height:1.7;
+margin-bottom:20px;
+font-size: 15px;
+}
+
+.btn{
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:#2563EB;
+color:white;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+transition: all 0.3s ease;
+box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+position: relative;
+overflow: hidden;
+z-index: 2;
+}
+
+.btn::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: rgba(255, 255, 255, 0.15);
+transition: left 0.5s ease;
+z-index: -1;
+}
+
+.btn:hover::before {
+left: 100%;
+}
+
+.btn:hover{
+background:#1D4ED8;
+transform: translateY(-2px);
+box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
+}
+
+/* ✅ 4. DISEÑO RESPONSIVO: Media Queries completas y optimizadas */
+@media(max-width:768px){
+    .container {
+        padding: 40px 25px;
+        margin: 10px;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    .logo {
+        font-size: 50px;
+    }
+}
+
+@media(max-width:480px){
+    body {
+        padding: 10px;
+    }
+    .container {
+        padding: 30px 20px;
+    }
+    .subtitulo {
+        font-size: 14px;
+    }
+    .icon {
+        font-size: 60px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+🌌
+</div>
+
+<h1>¿Cómo deseas usar UniVerse?</h1>
+
+<p class="subtitulo">
+Selecciona el perfil que mejor te representa y descubre todas las herramientas diseñadas para tu crecimiento académico o profesional.
+</p>
+
+<div class="cards">
+
+<div class="card" id="card-estudiante">
+
+<div class="icon">
+🎓
+</div>
+
+<h2>Estudiante</h2>
+
+<p>
+Accede a becas, prácticas preprofesionales,
+empleos, recursos académicos, mentorías y
+herramientas impulsadas por IA.
+</p>
+
+<button class="btn"
+onclick="seleccionar('estudiante')">
+Continuar
+</button>
+
+</div>
+
+<div class="card" id="card-profesor">
+
+<div class="icon">
+👨‍🏫
+</div>
+
+<h2>Profesor / Mentor</h2>
+
+<p>
+Comparte tu experiencia profesional,
+orienta estudiantes y participa en
+programas de mentoría universitaria.
+</p>
+
+<button class="btn"
+onclick="seleccionar('profesor')">
+Continuar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // 🚪 1. CONTROL DE ACCESO INMEDIATO (¡AQUÍ DEBE ESTAR!)
+    // En cuanto el HTML base carga, revisamos la memoria. Si es estudiante, ¡redirige de inmediato!
+    const perfilGuardado = localStorage.getItem("tipo");
+    if (perfilGuardado) {
+        if (perfilGuardado === "estudiante") {
+            window.location.href = "dashboard-estudiante.html";
+            return; // Corta la ejecución del código para que no cargue lo demás
+        }
+        if (perfilGuardado === "profesor") {
+            window.location.href = "dashboard-profesor.html";
+            return;
+        }
+    }
+
+    // ✅ 9. AJAX + JSON: Cargamos textos y descripciones desde archivo externo
+    fetch('datos/textos-tipo-usuario.json')
+        .then(res => {
+            if (!res.ok) throw new Error("No se pudo cargar el archivo de textos");
+            return res.json();
+        })
+        .then(textos => {
+            // ✅ 8. MANIPULACIÓN DEL DOM: Cambiamos contenido dinámicamente
+            if(textos.titulo) document.querySelector('h1').textContent = tarjetaEscapeHtml(textos.titulo);
+            if(textos.descripcion) document.querySelector('.subtitulo').textContent = tarjetaEscapeHtml(textos.descripcion);
+            if(textos.estudiante?.titulo) document.querySelector('#card-estudiante h2').textContent = tarjetaEscapeHtml(textos.estudiante.titulo);
+            if(textos.estudiante?.descripcion) document.querySelector('#card-estudiante p').textContent = tarjetaEscapeHtml(textos.estudiante.descripcion);
+            if(textos.profesor?.titulo) document.querySelector('#card-profesor h2').textContent = tarjetaEscapeHtml(textos.profesor.titulo);
+            if(textos.profesor?.descripcion) document.querySelector('#card-profesor p').textContent = tarjetaEscapeHtml(textos.profesor.descripcion);
+        })
+        .catch(err => {
+            console.log("Usando textos por defecto", err);
+        });
+
+    // ✅ 6. JQUERY: Animaciones de entrada
+    $('.container').hide().fadeIn(800);
+    $('.card').hide().fadeIn(1200);
+
+    // ✅ 6. JQUERY: Efecto al hacer clic en la tarjeta completa
+    $('.card').on('click', function(e){
+        if(e.target.tagName !== 'BUTTON'){
+            $(this).find('.btn').click();
+        }
+    });
+});
+
+// 🛠️ FUNCIÓN PARA GUARDAR MANUALMENTE (Si usan los botones físicos)
+function seleccionar(tipo){
+    if(!tipo || (tipo !== 'estudiante' && tipo !== 'profesor')) {
+        alert("Por favor, selecciona un perfil válido.");
+        return;
+    }
+
+    localStorage.setItem("tipo", tipo);
+    localStorage.setItem("fechaSeleccionPerfil", new Date().toISOString());
+
+    $('.container').fadeOut(600, function(){
+        if(tipo==="estudiante") window.location.href = "perfil-estudiante.html";
+        if(tipo==="profesor") window.location.href = "perfil-profesor.html";
+    });
+}
+
+// ✅ FUNCIÓN DE SEGURIDAD
+function tarjetaEscapeHtml(cadena) {
+    return cadena.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+</script>
+
+</body>
+</html>

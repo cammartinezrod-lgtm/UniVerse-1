@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- ✅ CLAVE PARA CELULARES: Configuración perfecta -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<!-- ✅ 10. SEO BÁSICO: Etiquetas meta completas -->
+<title>UniVerse | Dashboard Profesor</title>
+<meta name="description" content="Panel de control para docentes y mentores: gestiona tus estudiantes, mentorías, recursos y eventos académicos en un solo lugar.">
+<meta name="keywords" content="dashboard profesor, mentorías, gestión académica, recursos, estudiantes, universidad, docente">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- ✅ 6. INCLUIMOS JQUERY (Requisito obligatorio) -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f8fafc;
+    display: flex;
+    color: #1e293b;
+    overflow-x: hidden; /* Evita desbordamiento horizontal */
+}
+
+/* ✅ 5. ANIMACIÓN CON @KEYFRAMES (Cumpliendo requisito) */
+@keyframes entradaSuave {
+    0% { opacity: 0; transform: translateY(15px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+@keyframes deslizar {
+    0% { transform: translateX(-20px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #2563EB, #7C3AED);
+    color: white;
+    position: fixed;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 5px 0 25px rgba(37, 99, 235, 0.15);
+    animation: deslizar 0.8s ease; /* ✅ Animación aplicada */
+    z-index: 100;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 35px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo a img {
+    height: 35px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.logo a img:hover {
+    transform: rotate(-5deg) scale(1.1);
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all .3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    transition: left 0.4s ease;
+}
+
+.menu a:hover::before {
+    left: 100%;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    padding-left: 20px;
+}
+
+.menu a.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    animation: latido 2s infinite;
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    padding: 40px;
+    animation: entradaSuave 1s ease; /* ✅ Animación aplicada */
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.search {
+    width: 400px;
+}
+
+.search input {
+    width: 100%;
+    padding: 12px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+    font-size: 14px;
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.search input:focus {
+    outline: none;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 8px 16px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.profile:hover {
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    transform: translateY(-2px);
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563EB, #7C3AED); /* ✅ Color unificado */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.profile-info b {
+    color: #0f172a;
+}
+
+.profile-info p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* CARDS INDICADORES */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+    border: 1px solid #f1f5f9;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: entradaSuave 0.8s ease forwards;
+    opacity: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: rgba(37, 99, 235, 0.05);
+    border-radius: 50%;
+    top: -10px;
+    right: -10px;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: #2563EB;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.numero {
+    font-size: 32px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.card:hover .numero {
+    letter-spacing: 1px;
+}
+
+/* PANEL DESTACADO */
+.panel {
+    background: linear-gradient(135deg, #2563EB, #7C3AED);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.15);
+    transition: all 0.3s ease;
+    animation: entradaSuave 1s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.panel::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    top: -20px;
+    right: -20px;
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(37, 99, 235, 0.2);
+}
+
+.panel h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.panel p {
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 700px;
+    font-size: 15px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+}
+
+.panel button {
+    margin-top: 20px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: #2563EB;
+    font-weight: 600;
+    cursor:pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 2;
+}
+
+.panel button:hover {
+    background: #f8fafc;
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* SECCIONES Y LISTAS */
+.section {
+    margin-top: 35px;
+}
+
+.section h2 {
+    font-size: 20px;
+    color: #0f172a;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.section h2:hover {
+    color: #2563EB;
+}
+
+.items-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.item {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+    border: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+    animation: entradaSuave 0.8s ease forwards;
+    opacity: 0;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.item:hover {
+    border-color: #2563EB;
+    transform: translateX(5px);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.07);
+}
+
+.item-info h3 {
+    font-size: 16px;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.item-info p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.item button {
+    padding: 10px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.item button:hover {
+    background: #2563EB;
+    color: white;
+    border-color: #2563EB;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+/* ✅ 4. DISEÑO RESPONSIVO: Media Queries completas y optimizadas */
+@media(max-width:900px) {
+    .sidebar {
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #2563EB, #7C3AED);
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content:开; /* Cambiado para empujar la configuración abajo si es necesario, o mantenerlo limpio */
+    gap: 20px;
+    box-shadow: 5px 0 25px rgba(37, 99, 235, 0.15);
+    z-index: 100;
+}
+    .logo {
+        margin-bottom: 0;
+    }
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        margin-top: 15px;
+    }
+    .menu a {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+    .main {
+    margin-left: 280px; /* Al ancho exacto del sidebar para que no se encima nada */
+    width: calc(100% - 280px);
+    padding: 40px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+   body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.1);
+        animation: none;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+        justify-content: center;
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .menu a {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+
+    .main {
+        margin-left: 0; /* Quitamos el margen lateral en móviles */
+        width: 100%;
+        padding: 20px;
+    }
+}
+
+@media(max-width:480px){
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .search {
+        width: 100%;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .panel {
+        padding: 20px;
+    }
+    .panel h2 {
+        font-size: 20px;
+    }
+    .menu a {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+}
+
+@media(max-width:480px){
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .search {
+        width: 100%;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .panel {
+        padding: 20px;
+    }
+    .panel h2 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <a href="index.html">
+            <img src="universe-logo.png" alt="UniVerse Logo">
+        </a>UniVerse
+    </div>
+
+    <div class="menu">
+        <a href="#" class="active">🏠 Inicio</a>
+        <a href="#">👨‍🎓 Estudiantes</a>
+        <a href="#">👨‍🏫 Mentorías</a>
+        <a href="#">📚 Recursos</a>
+        <a href="#">📅 Horarios</a>
+        <a href="#">📢 Eventos</a>
+        <a href="#">⭐ Evaluaciones</a>
+        <a href="#">⚙ Configuración</a>
+    </div>
+</div>
+
+<div class="main">
+    <div class="header">
+        <div class="search">
+            <input type="text" id="busqueda-prof" placeholder="Buscar estudiantes o mentorías...">
+        </div>
+
+        <div class="profile">
+            <div class="avatar">JP</div>
+            <div class="profile-info">
+                <b>Dr. Juan Pérez</b>
+                <p>Profesor Mentor</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ RESUMEN CARGADO DESDE JSON -->
+    <div class="grid" id="contenedor-resumen">
+        <p style="grid-column: 1/-1; text-align:center; padding:20px; color:#64748b;">🔄 Cargando resumen...</p>
+    </div>
+
+    <!-- PANEL PRINCIPAL -->
+    <div class="panel">
+        <h2>🚀 Centro de Mentorías UniVerse</h2>
+        <p>
+            Comparte tu experiencia profesional, orienta estudiantes, ayúdalos a mejorar su CV, 
+            prepararse para entrevistas y planificar su desarrollo profesional de forma eficiente.
+        </p>
+        <button>Ver Solicitudes Pendientes</button>
+    </div>
+
+    <!-- ✅ SOLICITUDES CARGADAS DESDE JSON -->
+    <div class="section">
+        <h2>📨 Solicitudes de Mentoría</h2>
+        <div class="items-container" id="contenedor-solicitudes"></div>
+    </div>
+
+    <!-- ✅ HORARIOS CARGADOS DESDE JSON -->
+    <div class="section">
+        <h2>📅 Próximas Sesiones</h2>
+        <div class="items-container" id="contenedor-horarios"></div>
+    </div>
+
+    <!-- ✅ RECURSOS CARGADOS DESDE JSON -->
+    <div class="section">
+        <h2>📚 Recursos Compartidos</h2>
+        <div class="items-container" id="contenedor-recursos"></div>
+    </div>
+
+    <!-- ✅ EVENTOS CARGADOS DESDE JSON -->
+    <div class="section">
+        <h2>📢 Próximos Eventos</h2>
+        <div class="items-container" id="contenedor-eventos"></div>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // ✅ 9. AJAX + JSON: Cargamos datos desde archivo externo
+    fetch('datos/dashboard-profesor.json')
+        .then(res => {
+            if (!res.ok) throw new Error("No se pudo cargar el archivo");
+            return res.json();
+        })
+        .then(datos => {
+            // Limpiar mensaje de carga
+            document.getElementById('contenedor-resumen').innerHTML = "";
+            
+            // 1. Renderizar Resumen / Contadores
+            const contenedorResumen = document.getElementById('contenedor-resumen');
+            datos.resumen.forEach((dato, i) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.animationDelay = `${i * 0.1}s`;
+                card.innerHTML = `
+                    <h3>${tarjetaEscapeHtml(dato.titulo)}</h3>
+                    <div class="numero" style="color: ${dato.color || '#1e293b'};">${tarjetaEscapeHtml(dato.valor)}</div>
+                `;
+                contenedorResumen.appendChild(card);
+            });
+
+            // 2. Renderizar Solicitudes
+            const contenedorSolicitudes = document.getElementById('contenedor-solicitudes');
+            datos.solicitudes.forEach((item, i) => {
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'item';
+                tarjeta.style.animationDelay = `${0.4 + (i * 0.1)}s`;
+                tarjeta.innerHTML = `
+                    <div class="item-info">
+                        <h3>${tarjetaEscapeHtml(item.nombre)}</h3>
+                        <p>${tarjetaEscapeHtml(item.carrera)}</p>
+                    </div>
+                    <button>${tarjetaEscapeHtml(item.boton)}</button>
+                `;
+                contenedorSolicitudes.appendChild(tarjeta);
+            });
+
+            // 3. Renderizar Horarios
+            const contenedorHorarios = document.getElementById('contenedor-horarios');
+            datos.horarios.forEach((item, i) => {
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'item';
+                tarjeta.style.animationDelay = `${0.6 + (i * 0.1)}s`;
+                tarjeta.innerHTML = `
+                    <div class="item-info">
+                        <h3>${tarjetaEscapeHtml(item.titulo)}</h3>
+                        <p>${tarjetaEscapeHtml(item.fecha)}</p>
+                    </div>
+                    <button>${tarjetaEscapeHtml(item.boton)}</button>
+                `;
+                contenedorHorarios.appendChild(tarjeta);
+            });
+
+            // 4. Renderizar Recursos
+            const contenedorRecursos = document.getElementById('contenedor-recursos');
+            datos.recursos.forEach((item, i) => {
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'item';
+                tarjeta.style.animationDelay = `${0.8 + (i * 0.1)}s`;
+                tarjeta.innerHTML = `
+                    <div class="item-info">
+                        <h3>${tarjetaEscapeHtml(item.titulo)}</h3>
+                        <p>${tarjetaEscapeHtml(item.descripcion)}</p>
+                    </div>
+                    <button>${tarjetaEscapeHtml(item.boton)}</button>
+                `;
+                contenedorRecursos.appendChild(tarjeta);
+            });
+
+            // 5. Renderizar Eventos
+            const contenedorEventos = document.getElementById('contenedor-eventos');
+            datos.eventos.forEach((item, i) => {
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'item';
+                tarjeta.style.animationDelay = `${1.0 + (i * 0.1)}s`;
+                tarjeta.innerHTML = `
+                    <div class="item-info">
+                        <h3>${tarjetaEscapeHtml(item.titulo)}</h3>
+                        <p>${tarjetaEscapeHtml(item.fecha)}</p>
+                    </div>
+                    <button>${tarjetaEscapeHtml(item.boton)}</button>
+                `;
+                contenedorEventos.appendChild(tarjeta);
+            });
+
+            // ✅ 6. JQUERY: Efecto fadeIn al cargar todo
+            $('.card, .item').hide().fadeIn(1200);
+        })
+        .catch(err => {
+            document.getElementById('contenedor-resumen').innerHTML = "<p style='color:red; text-align:center; padding:40px;'>⚠️ Error al cargar los datos.</p>";
+            console.error("Error cargando datos:", err);
+        });
+
+    // ✅ 6. JQUERY: Efecto slideToggle al hacer clic en el título de la sección
+    $('.section h2').click(function(){
+        $(this).next('.items-container').slideToggle(300);
+    });
+
+    // ✅ 8. MANIPULACIÓN DEL DOM: Búsqueda en tiempo real
+    $('#busqueda-prof').on('input', function() {
+        const texto = $(this).val().toLowerCase();
+        $('.item').each(function() {
+            const contenido = $(this).text().toLowerCase();
+            $(this).toggle(contenido.includes(texto));
+        });
+    });
+});
+
+// ✅ FUNCIÓN DE SEGURIDAD: Evita errores y códigos maliciosos
+function tarjetaEscapeHtml(cadena) {
+    return cadena.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+</script>
+
+</body>
+</html>

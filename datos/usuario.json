@@ -1,0 +1,12 @@
+{
+    "titulo": "¿Cómo deseas usar UniVerse?",
+    "descripcion": "Elige el perfil que mejor se adapte a tus necesidades y accede a todas las herramientas diseñadas para tu crecimiento académico o profesional.",
+    "estudiante": {
+        "titulo": "🎓 Estudiante",
+        "descripcion": "Accede a becas, prácticas preprofesionales, empleos, apuntes, exámenes, mentorías y herramientas de inteligencia artificial para potenciar tu aprendizaje."
+    },
+    "profesor": {
+        "titulo": "👨‍🏫 Profesor / Mentor",
+        "descripcion": "Comparte tu experiencia, guía a estudiantes, sube recursos académicos y participa en programas de mentoría para formar a los futuros profesionales."
+    }
+}

@@ -1,0 +1,51 @@
+{
+    "resumen": [
+        { "titulo": "Estudiantes Asignados", "valor": "32", "color": "#2563EB" },
+        { "titulo": "Mentorías Activas", "valor": "8", "color": "#7C3AED" },
+        { "titulo": "Recursos Compartidos", "valor": "45", "color": "#10B981" },
+        { "titulo": "Eventos Creados", "valor": "6", "color": "#F59E0B" }
+    ],
+    "solicitudes": [
+        {
+            "nombre": "María Torres",
+            "carrera": "Ingeniería de Sistemas - 5to Ciclo",
+            "boton": "Ver Perfil"
+        },
+        {
+            "nombre": "Carlos Ruiz",
+            "carrera": "Administración - 3er Ciclo",
+            "boton": "Ver Perfil"
+        }
+    ],
+    "horarios": [
+        {
+            "titulo": "Sesión de Orientación",
+            "fecha": "Mañana, 10:00 AM - Sala 201",
+            "boton": "Ver Detalles"
+        },
+        {
+            "titulo": "Taller de CV",
+            "fecha": "Viernes, 03:00 PM - Auditorio",
+            "boton": "Ver Detalles"
+        }
+    ],
+    "recursos": [
+        {
+            "titulo": "Guía de Emprendimiento",
+            "descripcion": "Material completo para proyectos innovadores.",
+            "boton": "Descargar"
+        },
+        {
+            "titulo": "Casos de Estudio",
+            "descripcion": "Ejemplos reales de éxito profesional.",
+            "boton": "Descargar"
+        }
+    ],
+    "eventos": [
+        {
+            "titulo": "Conferencia de Innovación",
+            "fecha": "20 Jun 2026 - 09:00 AM",
+            "boton": "Gestionar"
+        }
+    ]
+}

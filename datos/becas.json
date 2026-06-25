@@ -1,0 +1,56 @@
+[
+    {
+        "categoria": "Nacionales",
+        "institucion": "PRONABEC",
+        "tiempo": "30 Jun 2026",
+        "urgencia": "normal",
+        "titulo": "Beca de Excelencia Académica",
+        "cobertura": "Cobertura Total",
+        "requisitos": "Promedio mayor a 15, nacionalidad peruana, ingreso familiar menor a 3 UIT."
+    },
+    {
+        "categoria": "Internacionales",
+        "institucion": "Banco Mundial",
+        "tiempo": "15 Jul 2026",
+        "urgencia": "urgent",
+        "titulo": "Programa de Becas para Posgrado",
+        "cobertura": "Matrícula + Manutención",
+        "requisitos": "Título profesional, nivel de inglés B2, carta de aceptación universitaria."
+    },
+    {
+        "categoria": "Intercambio",
+        "institucion": "Erasmus+",
+        "tiempo": "10 Ago 2026",
+        "urgencia": "normal",
+        "titulo": "Intercambio Europa - Latinoamérica",
+        "cobertura": "Viaje + Estancia",
+        "requisitos": "Ser estudiante regular, promedio superior, conocimiento de idioma extranjero."
+    },
+    {
+        "categoria": "Excelencia Académica",
+        "institucion": "Fundación Telefónica",
+        "tiempo": "05 Jul 2026",
+        "urgencia": "normal",
+        "titulo": "Talento Digital para Ingeniería",
+        "cobertura": "Curso + Certificación",
+        "requisitos": "Estudiante de ingeniería o ciencias, alto rendimiento académico."
+    },
+    {
+        "categoria": "Nacionales",
+        "institucion": "FONDECYT",
+        "tiempo": "20 Jul 2026",
+        "urgencia": "urgent",
+        "titulo": "Becas de Investigación Científica",
+        "cobertura": "Proyecto completo",
+        "requisitos": "Equipo de investigación conformado, proyecto aprobado por universidad."
+    },
+    {
+        "categoria": "Internacionales",
+        "institucion": "OEA",
+        "tiempo": "30 Ago 2026",
+        "urgencia": "normal",
+        "titulo": "Becas de Maestría en América",
+        "cobertura": "Matrícula y seguro médico",
+        "requisitos": "Experiencia laboral mínima de 2 años, carta de recomendación."
+    }
+]

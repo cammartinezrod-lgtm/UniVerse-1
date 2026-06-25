@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>UniVerse | Bolsa de Empleos y Prácticas Reales</title>
+<meta name="description" content="Encuentra prácticas pre-profesionales, profesionales y tu primer empleo en las mejores empresas de Perú. Ofertas verificadas y actualizadas.">
+<meta name="keywords" content="empleos, prácticas, trabajo, Perú, pre-profesional, profesional, primer empleo, ofertas laborales">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: radial-gradient(circle at top right, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    color: #1e293b;
+    overflow-x: hidden; /* Evita desbordamiento horizontal */
+}
+
+/* ✅ 5. ANIMACIÓN CON @KEYFRAMES */
+@keyframes entradaSuave {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* HEADER PREMIUM UNIFICADO */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    position:sticky;
+    top:0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo img{
+    height: 35px;
+    width: auto;
+    transform: scale(2.2);
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(2.3) rotate(-2deg);
+}
+
+nav a{
+    text-decoration:none;
+    margin:0 15px;
+    color:#64748b;
+    font-weight:500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+nav a:hover{
+    color:#26C6DA;
+}
+
+nav a.activo{
+    color:#002FA7;
+    font-weight:600;
+    border-bottom: 2px solid #002FA7;
+}
+
+.botones a{
+    text-decoration:none;
+    padding:12px 22px;
+    border-radius:12px;
+    font-weight:600;
+    transition: all 0.3s ease;
+    font-size: 15px;
+}
+
+.login{
+    border: 2px solid #002FA7;
+    color: #002FA7;
+}
+
+.login:hover {
+    background: rgba(0, 47, 167, 0.05);
+    transform: translateY(-2px);
+}
+
+.registro{
+    background: #002FA7;
+    color: white;
+    margin-left: 10px;
+    box-shadow: 0 4px 12px rgba(0, 47, 167, 0.15);
+}
+
+.registro:hover{
+    background: #26C6DA;
+    box-shadow: 0 4px 15px rgba(38, 198, 218, 0.3);
+    animation: latido 0.5s ease;
+}
+
+/* Botón Hamburguesa móvil */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 5px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background-color: #002FA7;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* SECCIÓN INTRODUCCIÓN Y BUSCADOR */
+.jobs-container {
+    padding: 60px 8% 40px 8%;
+    text-align: center;
+    animation: entradaSuave 1s ease;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.jobs-container h1 {
+    font-size: clamp(26px, 5vw, 38px);
+    color: #0f172a;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.jobs-container p {
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 35px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.search-bar {
+    display: flex;
+    justify-content: center;
+    max-width: 650px;
+    margin: 0 auto 35px auto;
+    gap: 12px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 16px 24px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    border-radius: 16px;
+    font-size: 16px;
+    outline: none;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    transition: 0.3s ease;
+}
+
+.search-bar input:focus {
+    border-color: #26C6DA;
+    box-shadow: 0 0 0 4px rgba(38, 198, 218, 0.15);
+}
+
+.search-bar button {
+    padding: 0 30px;
+    background: #002FA7;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 47, 167, 0.2);
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.search-bar button:hover {
+    background: #26C6DA;
+    box-shadow: 0 4px 15px rgba(38, 198, 218, 0.4);
+    transform: translateY(-2px);
+}
+
+/* TABS DE FILTRADO */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.tab-btn {
+    padding: 10px 24px;
+    background: white;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    border-radius: 30px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+}
+
+.tab-btn:hover {
+    border-color: #26C6DA;
+    color: #26C6DA;
+    transform: translateY(-2px);
+}
+
+.tab-btn.active {
+    background: #002FA7;
+    color: white;
+    border-color: #002FA7;
+    box-shadow: 0 4px 12px rgba(0, 47, 167, 0.25);
+}
+
+/* GRID DE OFERTAS LABORAL */
+.jobs-grid {
+    padding: 0 8% 80px 8%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    min-height: 200px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Tarjeta de Trabajo Rediseñada */
+.job-card {
+    background: white;
+    border-radius: 24px;
+    padding: 35px 30px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: entradaSuave 0.8s ease forwards;
+    opacity: 0;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.job-card::before {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: rgba(38, 198, 218, 0.05);
+    border-radius: 50%;
+    top: -20px;
+    right: -20px;
+    transition: all 0.5s ease;
+}
+
+.job-card:hover::before {
+    transform: scale(1.5);
+}
+
+.job-card:hover {
+    transform: translateY(-8px);
+    border-color: #26C6DA;
+    box-shadow: 0 20px 25px -5px rgba(0, 47, 167, 0.08);
+}
+
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.job-title h3 {
+    font-size: 20px;
+    color: #0f172a;
+    font-weight: 600;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.company-name {
+    color: #002FA7;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.job-card:hover .company-name {
+    color: #26C6DA;
+}
+
+.tags-container {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.job-tag {
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform 0.3s ease;
+}
+
+.job-card:hover .job-tag {
+    transform: scale(1.05);
+}
+
+.tag-modality {
+    background: rgba(38, 198, 218, 0.12);
+    color: #00838f;
+}
+
+.tag-type {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.tag-profesional {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.job-description {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 25px 0;
+    flex-grow: 1;
+}
+
+/* Footer de Tarjeta */
+.job-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 20px;
+}
+
+.salary {
+    font-size: 16px;
+    color: #0f172a;
+    font-weight: 700;
+    background: linear-gradient(90deg, #002FA7, #26C6DA);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.apply-btn {
+    padding: 12px 24px;
+    background: #002FA7;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 47, 167, 0.15);
+    transition: 0.3s ease;
+}
+
+.apply-btn:hover {
+    background: #26C6DA;
+    box-shadow: 0 4px 15px rgba(38, 198, 218, 0.4);
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* ESTILOS DEL MODAL (AÑADIDOS Y CORREGIDOS) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: entradaSuave 0.4s ease;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #f1f5f9;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    transition: 0.2s;
+    z-index: 10;
+}
+
+.modal-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.modal-body-layout {
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr;
+    gap: 30px;
+    padding: 40px;
+}
+
+.modal-header-puesto {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-empresa-logo {
+    font-size: 32px;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.modal-header-puesto h2 {
+    font-size: 22px;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.modal-tabs-mock {
+    display: flex;
+    gap: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+}
+
+.tab-mock {
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-mock.active {
+    color: #002FA7;
+    border-bottom-color: #002FA7;
+    font-weight: 600;
+}
+
+.modal-scroll-info h3 {
+    font-size: 16px;
+    margin: 20px 0 10px 0;
+    color: #0f172a;
+}
+
+.descripcion-larga {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.ubicacion-tag {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.text-muted {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* Columnas Derecha del Modal */
+.cookie-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.cookie-box h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.cookie-box p {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.btn-aceptar-cookie {
+    background: #64748b;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.salary-box {
+    background: #f1f5f9;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.salary-box label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.input-soles {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+.input-soles span {
+    font-weight: 600;
+    color: #64748b;
+    margin-right: 5px;
+}
+
+.input-soles input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+}
+
+/* FOOTER MARCA */
+.footer{
+    background:#0f172a;
+    color:white;
+    margin-top:60px;
+}
+
+.footer-container{
+    max-width:1200px;
+    margin:auto;
+    padding:50px 8%;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:25px;
+}
+
+.footer-logo{
+    width:100px;
+    margin-bottom:15px;
+}
+
+.footer-col h3{
+    color:#26C6DA;
+    margin-bottom:12px;
+    font-size:18px;
+    font-weight: 600;
+}
+
+.footer-col p{
+    color:#cbd5e1;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.footer-col ul{
+    list-style:none;
+}
+
+.footer-col ul li{
+    margin-bottom:8px;
+}
+
+.footer-col ul li a{
+    color:#cbd5e1;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+.footer-col ul li a:hover{
+    color:#26C6DA;
+}
+
+.socials{
+    display:flex;
+    gap:10px;
+    margin-top:12px;
+}
+
+.socials a{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.1);
+    text-align:center;
+    padding:15px;
+    color:#94a3b8;
+    font-size:13px;
+}
+
+/* ✅ 4. DISEÑO RESPONSIVO EXCLUSIVO PARA MÓVILES */
+@media(max-width:1024px){
+    .jobs-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        padding: 0 5% 60px 5%;
+    }
+}
+
+@media(max-width:768px){
+    .menu-toggle {
+        display: flex; /* Activa botón hamburguesa */
+    }
+
+    header {
+        padding: 15px 5%;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        flex-direction: column;
+        padding: 20px 0;
+        text-align: center;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        margin: 12px 0 !important;
+        font-size: 16px;
+        display: block;
+    }
+
+    nav a.activo {
+        border-bottom: none;
+        color: #002FA7;
+    }
+
+    .botones {
+        display: none; /* Simplifica espacio del header móvil */
+    }
+
+    .job-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .tags-container {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .search-bar {
+        flex-direction: column;
+        gap: 10px;
+        padding: 0 5%;
+    }
+
+    .search-bar button {
+        padding: 14px;
+        width: 100%;
+        border-radius: 14px;
+    }
+
+    /* Pestañas de categorías deslizables */
+    .tabs {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 5px 5% 15px 5%;
+        -webkit-overflow-scrolling: touch;
+        gap: 8px;
+    }
+
+    .tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Estructura del modal en celulares */
+    .modal-body-layout {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+        gap: 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 40px 5%;
+    }
+
+    .footer-logo {
+        margin: auto auto 15px;
+    }
+
+    .socials {
+        justify-content: center;
+    }
+}
+
+@media(max-width:480px){
+    .jobs-grid {
+        grid-template-columns: 1fr;
+        padding: 0 5% 60px 5%;
+    }
+    .jobs-container h1 {
+        font-size: 24px;
+    }
+    .job-card {
+        padding: 25px 20px;
+    }
+    .job-footer {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    .apply-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <a href="index.html">
+            <img src="universe-logo.png" alt="UniVerse Logo">
+        </a>
+    </div>
+    
+    <button class="menu-toggle" id="btn-menu-movil">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav id="menu-navegacion">
+        <a href="index.html">Inicio</a>
+        <a href="recursos.html">Recursos</a>
+        <a href="empleos.html" class="activo">Empleos</a>
+        <a href="becas.html">Becas</a>
+        <a href="comunidad.html">Comunidad</a>
+    </nav>
+    
+    <div class="botones">
+        <a href="login.html" class="login">Iniciar Sesión</a>
+        <a href="registro.html" class="registro">Registrarse</a>
+    </div>
+</header>
+
+<main>
+    <section class="jobs-container">
+        <h1>Oportunidades de Empleo y Prácticas Reales</h1>
+        <p>Explora convocatorias verídicas del mercado laboral vinculadas directamente a sus portales oficiales.</p>
+        
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Buscar por puesto o palabra clave...">
+            <button id="search-btn">Buscar</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="Todas las ofertas">Todas las ofertas</button>
+            <button class="tab-btn" data-tab="Prácticas Pre-profesionales">Prácticas Pre-profesionales</button>
+            <button class="tab-btn" data-tab="Prácticas Profesionales">Prácticas Profesionales</button>
+            <button class="tab-btn" data-tab="Primer Empleo (Junior)">Primer Empleo (Junior)</button>
+        </div>
+    </section>
+
+    <section class="jobs-grid" id="contenedor-empleos">
+        <p style="text-align:center; color:#64748b; padding: 60px 20px; grid-column: 1/-1;">🔄 Cargando ofertas laborales...</p>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <img src="universe-logo.png" alt="UniVerse Logo" class="footer-logo">
+            <p>UniVerse conecta estudiantes con prácticas, empleos, becas, mentorías y recursos académicos para impulsar su desarrollo profesional.</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Plataforma</h3>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="recursos.html">Recursos</a></li>
+                <li><a href="empleos.html">Empleos</a></li>
+                <li><a href="becas.html">Becas</a></li>
+                <li><a href="comunidad.html">Comunidad</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Oportunidades</h3>
+            <ul>
+                <li><a href="#">Prácticas Preprofesionales</a></li>
+                <li><a href="#">Prácticas Profesionales</a></li>
+                <li><a href="#">Primer Empleo</a></li>
+                <li><a href="#">Mentorías</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contacto</h3>
+            <p>📧 contacto@universe.pe</p>
+            <p>📱 +51 999 999 999</p>
+            <p>📍 Lima, Perú</p>
+            <div class="socials">
+                <a href="#">🌐</a>
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">💼</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 UniVerse | Todos los derechos reservados.
+    </div>
+</footer>
+
+<div id="modal-empleo" class="modal-overlay">
+    <div class="modal-content">
+        <button class="modal-close" id="btn-cerrar-modal">&times;</button>
+        
+        <div class="modal-body-layout">
+            <div class="modal-col-left">
+                <div class="modal-header-puesto">
+                    <span class="modal-empresa-logo">🏢</span>
+                    <div>
+                        <h2 id="det-titulo">Cargando puesto...</h2>
+                        <p id="det-empresa" class="company-name">-</p>
+                    </div>
+                </div>
+                
+                <div class="modal-tabs-mock">
+                    <span class="tab-mock active">Detaille del empleo</span>
+                    <span class="tab-mock">Empleos relacionados</span>
+                </div>
+
+                <div class="modal-scroll-info">
+                    <p class="text-muted">Publicado recientemente</p>
+                    <p class="ubicacion-tag">📍 <span id="det-ubicacion">Lima, Perú</span></p>
+                    
+                    <h3>Descripción del puesto</h3>
+                    <p id="det-descripcion" class="descripcion-larga"></p>
+                </div>
+            </div>
+
+            <div class="modal-col-right">
+                <div class="cookie-box" id="bloque-cookie">
+                    <h3>Uso de cookies</h3>
+                    <p>Utilizamos cookies propias necesarias para el funcionamiento correcto y personalización del sitio web...</p>
+                    <button class="btn-aceptar-cookie" id="btn-cookie">Acepto</button>
+                </div>
+                
+                <div class="salary-box">
+                    <label>Actualizar sueldo pretendido</label>
+                    <div class="input-soles">
+                        <span>S/.</span>
+                        <input type="number" placeholder="Ingresa tu sueldo bruto">
+                    </div>
+                    <a id="det-enlace" href="#" target="_blank" class="apply-btn" style="width:100%; margin-top:15px; text-align:center; display:block;">Postular Ahora</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const contenedorJobs = document.getElementById('contenedor-empleos');
+const botonesTab = document.querySelectorAll('.tab-btn');
+const inputBusqueda = document.getElementById('search-input');
+const botonBuscar = document.getElementById('search-btn');
+
+let categoriaActiva = 'Todas las ofertas';
+let textoBusqueda = '';
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Interactividad del menú hamburguesa móvil
+    $('#btn-menu-movil').on('click', function() {
+        $('#menu-navegacion').toggleClass('active');
+    });
+
+    // Cerrar menú móvil al hacer clic en un link
+    $('#menu-navegacion a').on('click', function() {
+        if ($(window).width() <= 768) {
+            $('#menu-navegacion').removeClass('active');
+        }
+    });
+
+    // Cierre de la caja de cookies interna del modal
+    $('#btn-cookie').on('click', function() {
+        $('#bloque-cookie').fadeOut(300);
+    });
+
+    // Evento dinámico delegado con jQuery para abrir el modal de detalles
+    $(document).on('click', '.btn-ver-detalle', function() {
+        const titulo = $(this).attr('data-titulo');
+        const empresa = $(this).attr('data-empresa');
+        const descripcion = $(this).attr('data-descripcion');
+        const enlace = $(this).attr('data-enlace');
+
+        $('#det-titulo').text(titulo);
+        $('#det-empresa').text(empresa);
+        $('#det-descripcion').text(descripcion);
+        $('#det-enlace').attr('href', enlace);
+
+        $('#modal-empleo').css('display', 'flex').hide().fadeIn(300);
+    });
+
+    // Cerrar modal
+    $('#btn-cerrar-modal, .modal-overlay').on('click', function(e) {
+        if (e.target === this) {
+            $('#modal-empleo').fadeOut(200);
+        }
+    });
+
+    // ✅ 9. AJAX + JSON: Carga de recursos remotos
+    fetch('datos/empleos.json')
+        .then(res => {
+            if (!res.ok) throw new Error("No se pudo cargar el archivo");
+            return res.json();
+        })
+        .then(baseDatosEmpleos => {
+            window.baseDatosEmpleos = baseDatosEmpleos;
+            procesarYMostrarEmpleos();
+            // ✅ 6. JQUERY: Efecto fadeIn inicial
+            $('.job-card').hide().fadeIn(800);
+        })
+        .catch(err => {
+            contenedorJobs.innerHTML = '<p style="text-align:center; color:#ef4444; padding:40px;">⚠️ Error al cargar las ofertas laborales.</p>';
+        });
+
+    // EFECTO SCROLL EN HEADER
+    $(window).scroll(function() {
+        if ($(this).scrollTop() > 30) {
+            $('header').css('background', 'rgba(255, 255, 255, 0.95)');
+        } else {
+            $('header').css('background', 'rgba(255, 255, 255, 0.85)');
+        }
+    });
+});
+
+function procesarYMostrarEmpleos() {
+    contenedorJobs.innerHTML = '';
+    if (!window.baseDatosEmpleos) return;
+
+    const empleosFiltrados = window.baseDatosEmpleos.filter(empleo => {
+        const coincideCategoria = (categoriaActiva === 'Todas las ofertas' || empleo.categoria === categoriaActiva);
+        const textoFiltro = textoBusqueda.toLowerCase().trim();
+        const coincideTexto = empleo.titulo.toLowerCase().includes(textoFiltro) || 
+                              empleo.empresa.toLowerCase().includes(textoFiltro) || 
+                              empleo.descripcion.toLowerCase().includes(textoFiltro);
+
+        return coincideCategoria && coincideTexto;
+    });
+
+    if (empleosFiltrados.length === 0) {
+        contenedorJobs.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:#64748b; padding: 40px;">😔 No se encontraron vacantes abiertas para los filtros aplicados.</p>';
+        return;
+    }
+
+    empleosFiltrados.forEach((empleo, index) => {
+        const card = document.createElement('div');
+        card.className = 'job-card';
+        card.style.animationDelay = `${index * 0.1}s`;
+
+        card.innerHTML = `
+          <div class="job-header">
+            <div class="job-title">
+                <h3>${tarjetaEscapeHtml(empleo.titulo)}</h3>
+                <p class="company-name">${tarjetaEscapeHtml(empleo.empresa)}</p>
+            </div>
+            <div class="tags-container">
+                <span class="job-tag tag-modality">${tarjetaEscapeHtml(empleo.modalidad)}</span>
+                <span class="job-tag ${empleo.claseTag}">${tarjetaEscapeHtml(empleo.tipoTag)}</span>
+            </div>
+          </div>
+          <p class="job-description">${tarjetaEscapeHtml(empleo.descripcion)}</p>
+          <div class="job-footer">
+            <span class="salary">${tarjetaEscapeHtml(empleo.salario)}</span>
+            <button class="apply-btn btn-ver-detalle" 
+                    data-titulo="${tarjetaEscapeHtml(empleo.titulo)}"
+                    data-empresa="${tarjetaEscapeHtml(empleo.empresa)}"
+                    data-descripcion="${tarjetaEscapeHtml(empleo.descripcion)}"
+                    data-enlace="${tarjetaEscapeHtml(empleo.enlace)}">
+                🔍 Ver Detalles
+            </button>
+          </div>
+        `;
+        contenedorJobs.appendChild(card);
+    });
+}
+
+botonesTab.forEach(tab => {
+    tab.addEventListener('click', (e) => {
+        botonesTab.forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        
+        categoriaActiva = e.target.getAttribute('data-tab');
+        procesarYMostrarEmpleos();
+        // ✅ 6. JQUERY: Animación slideToggle controlado
+        $('.job-card').slideUp(200).slideDown(400);
+    });
+});
+
+botonBuscar.addEventListener('click', () => {
+    textoBusqueda = inputBusqueda.value;
+    procesarYMostrarEmpleos();
+});
+
+inputBusqueda.addEventListener('input', () => {
+    textoBusqueda = inputBusqueda.value;
+    procesarYMostrarEmpleos();
+});
+
+function tarjetaEscapeHtml(cadena) {
+    return cadena.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+</script>
+
+</body>
+</html>

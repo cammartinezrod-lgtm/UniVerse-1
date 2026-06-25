@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>UniVerse | Becas y Convocatorias</title>
+<meta name="description" content="Encuentra becas nacionales e internacionales, financiamiento y ayudas económicas para tus estudios universitarios en Perú y el extranjero.">
+<meta name="keywords" content="becas, financiamiento, estudios, Perú, internacional, pregrado, posgrado, intercambio, excelencia académica">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: radial-gradient(circle at top right, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+/* ANIMACIONES CON @KEYFRAMES */
+@keyframes entradaSuave {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+/* HEADER PREMIUM UNIFICADO */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    position:sticky;
+    top:0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.logo a {
+    display: block;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 55px;
+    width: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+}
+
+nav a{
+    text-decoration:none;
+    margin:0 15px;
+    color:#64748b;
+    font-weight:500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+nav a:hover{
+    color:#26C6DA;
+}
+
+nav a.activo{
+    color:#002FA7;
+    font-weight:600;
+    border-bottom: 2px solid #002FA7;
+}
+
+.botones a{
+    text-decoration:none;
+    padding:12px 22px;
+    border-radius:12px;
+    font-weight:600;
+    transition: all 0.3s ease;
+    font-size: 15px;
+}
+
+.login{
+    border: 2px solid #002FA7;
+    color: #002FA7;
+}
+
+.login:hover {
+    background: rgba(0, 47, 167, 0.05);
+    transform: translateY(-2px);
+}
+
+.registro{
+    background: #002FA7;
+    color: white;
+    margin-left: 10px;
+    box-shadow: 0 4px 12px rgba(0, 47, 167, 0.15);
+}
+
+.registro:hover{
+    background: #26C6DA;
+    box-shadow: 0 4px 15px rgba(38, 198, 218, 0.3);
+    animation: latido 0.5s ease;
+}
+
+/* SECCIÓN INTRODUCCIÓN */
+.scholarships-container {
+    padding: 60px 8% 50px 8%;
+    text-align: center;
+    background: linear-gradient(135deg, #002FA7 0%, #1e1b4b 100%);
+    color: white;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    box-shadow: 0 10px 30px rgba(0, 47, 167, 0.15);
+    animation: entradaSuave 1s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.scholarships-container::before {
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: rgba(38, 198, 218, 0.15);
+    filter: blur(40px);
+    border-radius: 50%;
+    top: 10%;
+    left: 10%;
+    animation: flotar 5s ease-in-out infinite;
+}
+
+.scholarships-container h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 2;
+}
+
+.scholarships-container p {
+    color: #cbd5e1;
+    margin-bottom: 35px;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 16px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+}
+
+/* FILTROS DE CATEGORÍAS */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+
+.filter-btn {
+    padding: 10px 24px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #26C6DA;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: #26C6DA;
+    color: #0f172a;
+    border-color: #26C6DA;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(38, 198, 218, 0.4);
+}
+
+/* GRID DE BECAS */
+.scholarships-grid {
+    padding: 60px 8% 80px 8%; 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    min-height: 250px;
+}
+
+/* Tarjeta de Beca Estilizada */
+.scholarship-card {
+    background: white;
+    border-radius: 24px;
+    padding: 35px 30px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: entradaSuave 0.6s ease forwards;
+}
+
+.scholarship-card:hover {
+    transform: translateY(-8px);
+    border-color: #26C6DA;
+    box-shadow: 0 20px 25px -5px rgba(0, 47, 167, 0.08);
+}
+
+.card-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.institution {
+    font-size: 14px;
+    color: #002FA7; 
+    font-weight: 600;
+}
+
+.deadline-tag {
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.urgent {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.normal {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.scholarship-card h3 {
+    font-size: 19px;
+    color: #0f172a;
+    font-weight: 600;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.coverage {
+    font-size: 13px;
+    color: #065f46;
+    font-weight: 600;
+    margin-bottom: 18px;
+    background: #ecfdf5;
+    padding: 8px 14px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.requirements {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.requirements strong {
+    color: #0f172a;
+}
+
+/* Footer Interno de la Tarjeta */
+.card-action {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 20px;
+}
+
+.view-btn {
+    display: block;
+    padding: 12px 24px;
+    background: transparent;
+    color: #002FA7;
+    border: 2px solid #002FA7;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.view-btn:hover {
+    background: #002FA7;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 47, 167, 0.2);
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+/* FOOTER PREMIUM REESCRITO */
+footer {
+    background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+    color: #f8fafc;
+    padding: 70px 8% 30px 8%;
+    margin-top: 5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 2fr;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.footer-brand .logo-footer {
+    height: 50px;
+    width: auto;
+    margin-bottom: 20px;
+}
+
+.footer-brand p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.footer-brand .tagline {
+    font-size: 12px;
+    color: #26C6DA;
+    font-weight: 500;
+}
+
+.footer-col h4 {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    position: relative;
+}
+
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: #26C6DA;
+    border-radius: 2px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    color: #26C6DA;
+    padding-left: 5px;
+}
+
+/* Columna de Suscripción */
+.footer-subscribe h4 {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.footer-subscribe p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.subscribe-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.subscribe-form input {
+    flex: 1;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.subscribe-form input:focus {
+    border-color: #26C6DA;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.subscribe-form button {
+    padding: 12px 20px;
+    background: #002FA7;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.subscribe-form button:hover {
+    background: #26C6DA;
+    color: #020617;
+    box-shadow: 0 4px 15px rgba(38, 198, 218, 0.3);
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-links a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: #26C6DA;
+    color: #020617;
+    transform: translateY(-3px);
+}
+
+/* Barra inferior de derechos */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.footer-bottom .footer-meta {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-bottom .footer-meta a {
+    color: #64748b;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.footer-bottom .footer-meta a:hover {
+    color: #94a3b8;
+}
+
+/* Adaptabilidad del Footer */
+@media(max-width: 1024px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+    .footer-brand, .footer-subscribe {
+        grid-column: span 2;
+    }
+}
+
+@media(max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+    .footer-brand, .footer-subscribe {
+        grid-column: span 1;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-meta {
+        justify-content: center;
+    }
+}
+
+footer h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width:992px){
+    header { padding: 15px 5%; }
+    nav a { margin: 0 8px; font-size: 14px; }
+}
+
+@media(max-width:768px){
+    header{ flex-direction:column; gap:15px; padding:15px 4%; }
+    .scholarships-container { padding: 40px 5% 30px 5%; border-radius: 0 0 25px 25px; }
+    .scholarships-grid { padding: 40px 5%; grid-template-columns: 1fr; }
+    .botones { display:flex; gap:10px; margin-top:10px; width: 100%; }
+    .botones a{ flex:1; text-align:center; margin-left:0; }
+}
+
+@media(max-width:480px){
+    .scholarships-container h1 { font-size: 24px; }
+    .card-header-info { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <a href="index.html">
+            <img src="universe-logo.png" alt="UniVerse Logo">
+        </a>
+    </div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="recursos.html">Recursos</a>
+        <a href="empleos.html">Empleos</a>
+        <a href="becas.html" class="activo">Becas</a>
+        <a href="comunidad.html">Comunidad</a>
+    </nav>
+    <div class="botones">
+        <a href="login.html" class="login">Iniciar Sesión</a>
+        <a href="registro.html" class="registro">Registrarse</a>
+    </div>
+</header>
+
+<main>
+    <section class="scholarships-container">
+        <h1>Becas y Financiamiento</h1>
+        <p>Explora convocatorias nacionales e internacionales vigentes para financiar tus estudios de pregrado, intercambios o especializaciones.</p>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="Todas">Todas</button>
+            <button class="filter-btn" data-filter="Nacionales">Nacionales</button>
+            <button class="filter-btn" data-filter="Internacionales">Internacionales</button>
+            <button class="filter-btn" data-filter="Intercambio">Intercambio</button>
+            <button class="filter-btn" data-filter="Excelencia Académica">Excelencia Académica</button>
+        </div>
+    </section>
+
+    <section class="scholarships-grid" id="contenedor-becas">
+        <p style="text-align:center; color:#64748b; padding: 60px 20px; grid-column: 1/-1;">🔄 Cargando convocatorias...</p>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-brand">
+            <img src="universe-logo.png" alt="UniVerse Logo" class="logo-footer">
+            <p>Tu ecosistema universitario unificado. Accede a las mejores oportunidades de desarrollo académico y profesional en el Perú y el mundo.</p>
+            <span class="tagline">✦ Empoderando el talento del mañana</span>
+        </div>
+
+        <div class="footer-col">
+            <h4>Explora</h4>
+            <ul>
+                <li><a href="becas.html">Becas Nacionales</a></li>
+                <li><a href="becas.html">Becas Internacionales</a></li>
+                <li><a href="empleos.html">Bolsa de Empleo</a></li>
+                <li><a href="recursos.html">Biblioteca Digital</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Soporte</h4>
+            <ul>
+                <li><a href="#">Guías de Postulación</a></li>
+                <li><a href="#">Preguntas Frecuentes</a></li>
+                <li><a href="#">Centro de Ayuda</a></li>
+                <li><a href="#">Canal de Denuncias</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Compañía</h4>
+            <ul>
+                <li><a href="#">Quiénes Somos</a></li>
+                <li><a href="#">Nuestras Alianzas</a></li>
+                <li><a href="#">Bolsa de Trabajo</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-subscribe">
+            <h4>Alertas de Convocatorias</h4>
+            <p>Suscríbete para recibir notificaciones inmediatas de becas urgentes según tu perfil.</p>
+            <form class="subscribe-form" onsubmit="event.preventDefault(); alert('¡Suscripción exitosa!');">
+                <input type="email" placeholder="Tu correo electrónico" required>
+                <button type="submit">Suscribirse</button>
+            </form>
+            <div class="social-links">
+                <a href="#" title="Facebook">FB</a>
+                <a href="#" title="X (Twitter)">X</a>
+                <a href="#" title="LinkedIn">LN</a>
+                <a href="#" title="Instagram">IG</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 UniVerse Inc. Diseñado y desarrollado en Perú. Todos los derechos reservados.</p>
+        <div class="footer-meta">
+            <a href="#">Política de Privacidad</a>
+            <a href="#">Términos y Condiciones</a>
+            <a href="#">Uso de Cookies</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+const contenedor = document.getElementById('contenedor-becas');
+const botonesFiltro = document.querySelectorAll('.filter-btn');
+
+// Base de datos de contingencia local si falla la llamada remota AJAX
+// Base de datos de contingencia local optimizada con convocatorias reales
+const becasLocalesFallback = [
+    {
+        "institucion": "PRONABEC",
+        "urgencia": "urgent",
+        "tiempo": "Cierra en 4 días",
+        "titulo": "Beca Continuidad de Estudios",
+        "cobertura": "Cobertura 100% Matrícula y Pensión de Estudios",
+        "requisitos": "Estudiantes de universidades públicas o privadas elegibles con alto rendimiento académico (pertenecer como mínimo al tercio superior) y condición de vulnerabilidad económica o pobreza (Sisfoh).",
+        "categoria": "Nacionales"
+    },
+    {
+        "institucion": "Patronato BCP",
+        "urgencia": "normal",
+        "tiempo": "Cierra en 2 semanas",
+        "titulo": "Becas Universitarias Patronato BCP",
+        "cobertura": "Financiamiento del 100% de la carrera + Laptop + Manutención",
+        "requisitos": "Ingresantes o estudiantes de primeros ciclos en universidades aliadas (PUCP, UP, UTEC, UNMSM). Excelente rendimiento académico y necesidad de apoyo financiero para iniciar o continuar estudios.",
+        "categoria": "Nacionales"
+    },
+    {
+        "institucion": "Banco Santander",
+        "urgencia": "normal",
+        "tiempo": "Cierra en 3 semanas",
+        "titulo": "Becas Santander Estudios | Pregrado",
+        "cobertura": "Ayuda económica directa de S/. 2,000 para gastos académicos",
+        "requisitos": "Haber completado al menos el 50% de los créditos curriculares, contar con un promedio ponderado histórico mínimo de 14 y estar matriculado en el ciclo actual.",
+        "categoria": "Excelencia Académica"
+    },
+    {
+        "institucion": "Fundación Carolina",
+        "urgencia": "normal",
+        "tiempo": "Cierra en 1 mes",
+        "titulo": "Becas de Postgrado y Movilidad - España",
+        "cobertura": "Pasajes Aéreos + Seguro Médico Internacional + 80% de Matrícula",
+        "requisitos": "Tener título profesional universitario o ser estudiante de los últimos ciclos con una carta de aceptación académica emitida por la universidad española de destino.",
+        "categoria": "Internacionales"
+    },
+    {
+        "institucion": "Alianza del Pacífico",
+        "urgencia": "urgent",
+        "tiempo": "Cierra en 6 días",
+        "titulo": "Plataforma de Movilidad Estudiantil y Académica",
+        "cobertura": "Manutención mensual completa + Boletos aéreos de ida y vuelta",
+        "requisitos": "Ser estudiante regular, haber aprobado el quinto ciclo académico y contar con la postulación aceptada para realizar un periodo de intercambio en México, Chile o Colombia.",
+        "categoria": "Intercambio"
+    },
+    {
+        "institucion": "DAAD Alemania",
+        "urgencia": "normal",
+        "tiempo": "Cierra en 2 meses",
+        "titulo": "Becas de Intercambio Universitario y Cursos de Verano",
+        "cobertura": "Asignación mensual fija + Seguro de accidentes + Costos de viaje",
+        "requisitos": "Estudiantes de pregrado a partir del segundo año con dominio acreditado de idioma inglés o alemán (nivel B2/C1) y un sólido expediente de notas.",
+        "categoria": "Intercambio"
+    },
+    {
+        "institucion": "Fullbright Perú",
+        "urgencia": "normal",
+        "tiempo": "Cierra en 1 mes",
+        "titulo": "Beca de Excelencia para Posgrados en EE.UU.",
+        "cobertura": "Financiamiento completo de maestría + Estructura de manutención",
+        "requisitos": "Graduados universitarios con un promedio destacado (pertenecientes al quinto o tercio superior), excelente dominio del idioma inglés (TOEFL iBT) y objetivos profesionales claros.",
+        "categoria": "Excelencia Académica"
+    }
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Intentar leer desde base externa externa JSON
+    fetch('datos/becas.json')
+        .then(res => {
+            if (!res.ok) throw new Error("Usar base fallback");
+            return res.json();
+        })
+        .then(baseDatosBecas => {
+            window.baseDatosBecas = baseDatosBecas;
+            filtrarYMostrarBecas('Todas');
+        })
+        .catch(err => {
+            // Activa las tarjetas simuladas automáticamente si no encuentra el archivo JSON externo
+            window.baseDatosBecas = becasLocalesFallback;
+            filtrarYMostrarBecas('Todas');
+        });
+});
+
+function filtrarYMostrarBecas(categoriaSeleccionada) {
+    contenedor.innerHTML = '';
+    if (!window.baseDatosBecas) return;
+
+    const becasFiltradas = categoriaSeleccionada === 'Todas' 
+        ? window.baseDatosBecas 
+        : window.baseDatosBecas.filter(beca => beca.categoria === categoriaSeleccionada);
+
+    if (becasFiltradas.length === 0) {
+        contenedor.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:#64748b; padding: 40px;">😔 No se encontraron convocatorias vigentes en esta categoría por el momento.</p>';
+        return;
+    }
+
+    becasFiltradas.forEach((beca, index) => {
+        const tarjeta = document.createElement('div');
+        tarjeta.className = 'scholarship-card';
+        tarjeta.style.animationDelay = `${index * 0.08}s`;
+
+        tarjeta.innerHTML = `
+            <div>
+                <div class="card-header-info">
+                    <span class="institution">${tarjetaEscapeHtml(beca.institucion)}</span>
+                    <span class="deadline-tag ${beca.urgencia}">${tarjetaEscapeHtml(beca.tiempo)}</span>
+                </div>
+                <h3>${tarjetaEscapeHtml(beca.titulo)}</h3>
+                <span class="coverage">${tarjetaEscapeHtml(beca.cobertura)}</span>
+                <p class="requirements"><strong>Requisitos:</strong> ${tarjetaEscapeHtml(beca.requisitos)}</p>
+            </div>
+            <div class="card-action">
+                <a href="#" class="view-btn">Ver Convocatoria</a>
+            </div>
+        `;
+        contenedor.appendChild(tarjeta);
+    });
+
+    // Ocultar al insertar y hacer Fade In controlado
+    $('.scholarship-card').hide().fadeIn(400);
+}
+
+function tarjetaEscapeHtml(cadena) {
+    return String(cadena).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+
+// Controladores de los botones con transiciones dinámicas (slideUp / slideDown)
+botonesFiltro.forEach(boton => {
+    boton.addEventListener('click', (e) => {
+        botonesFiltro.forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        
+        const categoria = e.target.getAttribute('data-filter');
+        
+        // Animación de salida y actualización fluida de contenido
+        $('.scholarship-card').slideUp(200, function() {
+            $(this).remove();
+        });
+
+        setTimeout(() => {
+            filtrarYMostrarBecas(categoria);
+        }, 220);
+    });
+});
+
+// EFECTO DINÁMICO EN EL NAV AL HACER SCROLL
+$(window).scroll(function() {
+    if ($(this).scrollTop() > 30) {
+        $('header').css({ 'background': 'rgba(255, 255, 255, 0.98)', 'padding': '10px 8%' });
+    } else {
+        $('header').css({ 'background': 'rgba(255, 255, 255, 0.85)', 'padding': '15px 8%' });
+    }
+});
+</script>
+
+</body>
+</html>

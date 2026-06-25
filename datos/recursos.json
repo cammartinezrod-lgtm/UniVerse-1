@@ -1,0 +1,44 @@
+[
+    {
+        "tag": "Ingeniería",
+        "titulo": "Guía Completa de Cálculo Diferencial",
+        "autor": "Carlos M. - Ing. Civil",
+        "rating": "4.9/5",
+        "enlace": "https://www.ugr.es/~fjperez/textos/calculo_diferencial_integral_func_una_var.pdf"
+    },
+    {
+        "tag": "Medicina",
+        "titulo": "Resumen de Anatomía Humana - Sistema Nervioso",
+        "autor": "Ana P. - Medicina Humana",
+        "rating": "5.0/5",
+        "enlace": "https://medicina.uca.es/wp-content/uploads/2023/08/Anatomia-Humana-2022-1.pdf"
+    },
+    {
+        "tag": "Derecho",
+        "titulo": "Esquemas de Derecho Constitucional",
+        "autor": "Luis R. - Derecho",
+        "rating": "4.7/5",
+        "enlace": "https://digibug.ugr.es/bitstream/handle/10481/80932/Esquemas_Constitucional_I.pdf?sequence=1&isAllowed=y"
+    },
+    {
+        "tag": "Negocios",
+        "titulo": "Formularios y Conceptos de Economía",
+        "autor": "Sofía T. - Administración",
+        "rating": "4.8/5",
+        "enlace": "https://ru.iiec.unam.mx/2462/1/FundamentosDeEconomiaSecuenciaCorrecta.pdf"
+    },
+    {
+        "tag": "Diseño",
+        "titulo": "Fundamentos de Teoría del Color",
+        "autor": "Diego A. - Diseño Gráfico",
+        "rating": "4.9/5",
+        "enlace": "https://www.academia.edu/44543300/Teor%C3%ADa_y_Fundamentos_del_Color"
+    },
+    {
+        "tag": "Ingeniería",
+        "titulo": "Fórmulas de Física General",
+        "autor": "Jorge L. - Ing. Mecánica",
+        "rating": "4.8/5",
+        "enlace": "https://es.scribd.com/document/523569197/FORMULARIO-FISICA-UNAM"
+    }
+]
